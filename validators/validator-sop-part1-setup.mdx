@@ -137,7 +137,7 @@ After the updates and restart complete, it's time to change some security settin
 
 Port 22 is the default SSH port and a common attack vector. Change the SSH port to avoid this.
 
-Choose a port number between 1024–49151 and run the following command to check is not already in use:
+Choose a port number between 1024–49151 and run the following command to check it is not already in use:
 
 ```
 sudo ss -tulpn | grep ':{YourSSHPortNumber}'
