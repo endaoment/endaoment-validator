@@ -500,7 +500,7 @@ sudo systemctl enable grafana-server
 
 Now that you have Grafana up and running, you can navigate to `https://{yourserverIP}:3000` to access the Grafana interface. You should see a login screen. Enter `admin` for both the username and password. You'll be immediately prompted to change your password, which you should, and note on your variables document.
 
-Time to configure the Grafana data source! Navigate to `https://{yourserverIP}:3000/datasources`and click on `Add data source`. Choose Prometheus, enter `http://localhost:9090` for the URL, and then click on Save and Test.
+Time to configure the Grafana data source! Navigate to `https://{yourserverIP}:3000/datasources` and click on `Add data source`. Choose Prometheus, enter `http://localhost:9090` for the URL, and then click on Save and Test.
 
 If you see `Successfully queried the Prometheus API`, you're all set!
 
@@ -514,7 +514,7 @@ Adjust your Prysm Beacon service file:
 sudo nano /etc/systemd/system/prysmbeacon.service
 ```
 
-Add the following flag at the bottom of the `ExecStart` list, note that you may need to add a`\` at the end of the previous line, depending on how your file is formatted.
+Add the following flag at the bottom of the `ExecStart` list, note that you may need to add a `\` at the end of the previous line, depending on how your file is formatted.
 
 `--monitoring-host 0.0.0.0`
 
@@ -526,7 +526,7 @@ Adjust your Prysm Validator service file:
 sudo nano /etc/systemd/system/prysmvalidator.service
 ```
 
-Add the following flag at the bottom of the `ExecStart` list, note that you may need to add a`\` at the end of the previous line, depending on how your file is formatted.
+Add the following flag at the bottom of the `ExecStart` list, note that you may need to add a `\` at the end of the previous line, depending on how your file is formatted.
 
 `--monitoring-host 0.0.0.0`
 
@@ -756,7 +756,7 @@ Next, click on Dashboards, and click `New` then `Import` (we will delete this la
 
 Navigate to that dashboard (it should automatically open), click edit and head to settings, and then click on JSON Model. Copy the UUID contained in line 19\. This is your data source's UUID!
 
-After ensuring you have the UUID copied, You can head to Dashboards and delete all additional ones we just created. Just make sure you hang onto that UUID.
+After ensuring you have the UUID copied, you can head to Dashboards and delete all additional ones we just created. Just make sure you hang onto that UUID.
 
 Armed with the correct UUID, let's fix the validator dashboard. Click on Dashboards at the top of the screen, and navigate back to your dashboard. From there, click edit and head to settings, and then click on JSON Model. Press CTRL + F and click the down arrow to prepare a find and replace. Paste your data sources UUID into the Replace section, and `YOURUUID` into the Find section (note this is the UUID in line 37). Finally, click the replace all button to update your dashboard. To save, FIRST click `save changes` at the bottom and THEN `save dashboard` at the top of the screen, and finally click `save`.
 

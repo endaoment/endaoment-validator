@@ -137,7 +137,7 @@ After the updates and restart complete, it's time to change some security settin
 
 Port 22 is the default SSH port and a common attack vector. Change the SSH port to avoid this.
 
-Choose a port number between 1024–49151 and run the following command to check is not already in use:
+Choose a port number between 1024–49151 and run the following command to check it is not already in use:
 
 ```
 sudo ss -tulpn | grep ':{YourSSHPortNumber}'
@@ -984,9 +984,9 @@ Probably a good time to _touch grass_.
 
 #### Clean Up `validator_keys`
 
-While not essential as you can always regenerate them using your mnemonic, it's good practice to back up the `validator_keys` directory (typically `$HOME/staking-deposit-cli/validator_keys`) on a USB for [emergencies](./validator-sop-part3-emergency.mdx).
+While not essential as you can always regenerate them using your mnemonic, it's good practice to back up the `validator_keys` directory (typically `$HOME/staking-deposit-cli/validator_keys`) on a USB for [emergencies](/validators/validator-sop-part3-emergency).
 
-After ensuring you have a backup of these files  as described in [Step 1 Generate Staking Data](/validators/validator-sop-part1-setup#step-1-generate-staking-data), you can safely remove the validator_keys directory. Note that this will not impact your existing validators, as in [Step 11 Import Validator Keys](/validators/validator-sop-part1-setup#step-11-import-validator-keys) the validator_keys are imported into the validator instance. The copies referenced above are "extra":
+After ensuring you have a backup of these files as described in [Step 1 Generate Staking Data](/validators/validator-sop-part1-setup#step-1-generate-staking-data), you can safely remove the validator_keys directory. Note that this will not impact your existing validators, as in [Step 11 Import Validator Keys](/validators/validator-sop-part1-setup#step-11-import-validator-keys) the validator_keys are imported into the validator instance. The copies referenced above are "extra":
 
 ```
 sudo rm -r $HOME/staking-deposit-cli/validator_keys
