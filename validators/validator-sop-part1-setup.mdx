@@ -616,22 +616,22 @@ After running Reth for a few minutes, check the peer count to ensure it's greate
 
 The Prysm Consensus Client is made up of two binaries that provide the functionality of the beacon node and validator, respectively. This step will download and prepare the Prysm binaries.
 
-Time to install Prysm! All commands provided below are based on the v7.4.0 version of Prysm (current as of 12/07/26), but should be adjusted based on whatever the latest version of Prysm is [here](https://github.com/OffchainLabs/prysm/releases). Note that many commands below will need to update if this version is updated.
+Time to install Prysm! All commands provided below are based on the v7.5.0 version of Prysm (current as of 12/29/26), but should be adjusted based on whatever the latest version of Prysm is [here](https://github.com/OffchainLabs/prysm/releases). Note that many commands below will need to update if this version is updated.
 
 In the Assets section (expand if necessary) copy the download links to the beacon-chain-v…-linux-amd64 file and the validator-v…-linux-amd64 file. Be sure to copy the correct links.
 Download the binaries using the commands below. Modify the URL to match the copied download links:
 
 ```bash
 cd ~
-curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.4.0/beacon-chain-v7.4.0-linux-amd64
-curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.4.0/validator-v7.4.0-linux-amd64
+curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.5.0/beacon-chain-v7.5.0-linux-amd64
+curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.5.0/validator-v7.5.0-linux-amd64
 ```
 
 Now, let's rename the files and make them executable and copy them to the /usr/local/bin directory. The Prysm services will run them from there. Modify the file names to match the downloaded version:
 
 ```bash
-mv beacon-chain-v7.4.0-linux-amd64 beacon-chain
-mv validator-v7.4.0-linux-amd64 validator
+mv beacon-chain-v7.5.0-linux-amd64 beacon-chain
+mv validator-v7.5.0-linux-amd64 validator
 ```
 
 ```bash
@@ -984,9 +984,9 @@ Probably a good time to _touch grass_.
 
 #### Clean Up `validator_keys`
 
-While not essential as you can always regenerate them using your mnemonic, it's good practice to back up the `validator_keys` directory (typically `$HOME/staking-deposit-cli/validator_keys`) on a USB for [emergencies](./validator-sop-part3-emergency.mdx).
+While not essential as you can always regenerate them using your mnemonic, it's good practice to back up the `validator_keys` directory (typically `$HOME/staking-deposit-cli/validator_keys`) on a USB for [emergencies](/validators/validator-sop-part3-emergency).
 
-After ensuring you have a backup of these files  as described in [Step 1 Generate Staking Data](/validators/validator-sop-part1-setup#step-1-generate-staking-data), you can safely remove the validator_keys directory. Note that this will not impact your existing validators, as in [Step 11 Import Validator Keys](/validators/validator-sop-part1-setup#step-11-import-validator-keys) the validator_keys are imported into the validator instance. The copies referenced above are "extra":
+After ensuring you have a backup of these files as described in [Step 1 Generate Staking Data](/validators/validator-sop-part1-setup#step-1-generate-staking-data), you can safely remove the validator_keys directory. Note that this will not impact your existing validators, as in [Step 11 Import Validator Keys](/validators/validator-sop-part1-setup#step-11-import-validator-keys) the validator_keys are imported into the validator instance. The copies referenced above are "extra":
 
 ```
 sudo rm -r $HOME/staking-deposit-cli/validator_keys

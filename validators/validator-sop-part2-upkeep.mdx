@@ -87,15 +87,15 @@ reth --version
 
 In order to update Prysm, we'll need to update both the validator and beacon-chain software.
 
-First, let's check the latest version of Prysm available on their GitHub repo, which can be accessed [here](https://github.com/OffchainLabs/prysm/releases). Be sure to copy the correct link, it should look something like `https://github.com/OffchainLabs/prysm/releases/download/v7.4.0/beacon-chain-v7.4.0-linux-amd64.sha256`. We will need to modify the commands below to match the latest version number, which is v7.4.0 in this example (current as of 12/07/26).
+First, let's check the latest version of Prysm available on their GitHub repo, which can be accessed [here](https://github.com/OffchainLabs/prysm/releases). Be sure to copy the correct link, it should look something like `https://github.com/OffchainLabs/prysm/releases/download/v7.5.0/beacon-chain-v7.5.0-linux-amd64.sha256`. We will need to modify the commands below to match the latest version number, which is v7.5.0 in this example (current as of 12/29/26).
 
 Curl the latest software and rename:
 
 ```bash
-curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.4.0/validator-v7.4.0-linux-amd64
-curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.4.0/beacon-chain-v7.4.0-linux-amd64
-mv beacon-chain-v7.4.0-linux-amd64 beacon-chain
-mv validator-v7.4.0-linux-amd64 validator
+curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.5.0/validator-v7.5.0-linux-amd64
+curl -LO https://github.com/OffchainLabs/prysm/releases/download/v7.5.0/beacon-chain-v7.5.0-linux-amd64
+mv beacon-chain-v7.5.0-linux-amd64 beacon-chain
+mv validator-v7.5.0-linux-amd64 validator
 ```
 
 Then stop the Prysm services:
@@ -455,9 +455,9 @@ As of May of 2025, the [Ethereum Launchpad](https://launchpad.ethereum.org/) upg
 
 - **Update account to compounding** - this process converts your existing `0x00` or `0x01` withdrawal credentials to `0x02` (new in the Pectra hard fork). Having `0x02` withdrawal credentials allows you to increase your effective balance from 32 ETH to 2048 ETH so that you need not spin up a new validator for each tranche. When you make this change, regular withdrawals will cease, and partial withdrawals may be requested using this UI (see "Request partial withdrawal" below). In addition, rewards will be based on your current validator balance and increase as that balance increases, essentially compounding your rewards.
 - **Add funds to your validator** - only available to validators using `0x02` withdrawal credentials (see "Update account to compounding" above), this action allows you to add additional ETH to your validator that is currently held elsewhere. This allows compounding rewards, and has a minimum deposit amount of 1 ETH.
-- **Request partial withdrawal** -  only available to validators using `0x02` withdrawal credentials (see "Update account to compounding" above), this action allows you to withdraw any portion of staked ETH over 32 to your withdrawal address.
-- **Absorb another validator** -  only available to validators using `0x02` withdrawal credentials (see "Update account to compounding" above), this action allows you to transfer the entire balance of another validator you control to the one you have selected, consolidating those validators into one.
-- **Migrate funds** -  this action allows you to transfer the entire balance of the validator you have selected to another one of your validators. The target consolidation validator must be using `0x02` withdrawal credentials (see "Update account to compounding" above).
+- **Request partial withdrawal** - only available to validators using `0x02` withdrawal credentials (see "Update account to compounding" above), this action allows you to withdraw any portion of staked ETH over 32 to your withdrawal address.
+- **Absorb another validator** - only available to validators using `0x02` withdrawal credentials (see "Update account to compounding" above), this action allows you to transfer the entire balance of another validator you control to the one you have selected, consolidating those validators into one.
+- **Migrate funds** - this action allows you to transfer the entire balance of the validator you have selected to another one of your validators. The target consolidation validator must be using `0x02` withdrawal credentials (see "Update account to compounding" above).
 - **Exit validator** - this action allows you to perform a full exit of your validator and withdraw the entire balance thereof.
 
 ### Appendix H Resetting Reth Database
